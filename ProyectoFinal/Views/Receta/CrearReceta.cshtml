@@ -1,0 +1,93 @@
+﻿@*
+    CrearReceta.cshtml
+    Vista para la creación de una nueva receta.
+    Incluye formulario con validaciones, carga de imagen, selección de país, ingredientes e instrucciones.
+*@
+
+@model ProyectoFinal.Models.ViewModels.RecetaViewModel.CrearRecetaViewModel
+@{
+    ViewData["Title"] = "Crear Nueva Receta";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-lg p-4 my-5">
+            <h2 class="card-title text-center mb-4">🍽️ ¡Crea tu Receta!</h2>
+            <p class="text-center text-muted">Comparte un plato con el mundo.</p>
+            @* Formulario de creación de receta *@
+            <form asp-action="CrearReceta" method="post" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="FkAutorReceta" />
+                @* Campo: Imagen de la receta *@
+                <div class="form-group mb-3 text-center">
+                    <label asp-for="ImagenReceta" class="control-label d-block">Imagen de la Receta</label>
+                    <input type="file" asp-for="ImagenReceta" class="form-control-file d-inline-block w-auto" accept="image/*" />
+                    <span asp-validation-for="ImagenReceta" class="text-danger d-block"></span>
+                </div>
+                <div class="row">
+                    @* Campo: Nombre de la receta *@
+                    <div class="col-md-6 form-group mb-3">
+                        <label asp-for="NomReceta" class="control-label">Nombre de la Receta</label>
+                        <input asp-for="NomReceta" class="form-control" placeholder="Ej: Paella Valenciana" />
+                        <span asp-validation-for="NomReceta" class="text-danger"></span>
+                    </div>
+                    @* Campo: País de origen *@
+                    <div class="col-md-6 form-group mb-3">
+                        <label asp-for="FkPaisOrigen" class="control-label">País de Origen</label>
+                        <select asp-for="FkPaisOrigen" asp-items="@Model.PaisesDisponibles" class="form-control">
+                            <option value="">-- Selecciona uno --</option>
+                        </select>
+                        <span asp-validation-for="FkPaisOrigen" class="text-danger"></span>
+                    </div>
+                </div>
+                @* Campo: Duración en minutos *@
+                <div class="form-group mb-3">
+                    <label asp-for="DuracionMinutos" class="control-label">Duración (minutos)</label>
+                    <input asp-for="DuracionMinutos" class="form-control" type="number" min="1" max="999" />
+                    <span asp-validation-for="DuracionMinutos" class="text-danger"></span>
+                </div>
+                @* Campo: Ingredientes *@
+                <div class="form-group mb-3">
+                    <label asp-for="Ingredientes" class="control-label">Ingredientes (Separados por coma o salto de línea)</label>
+                    <textarea asp-for="Ingredientes" class="form-control" rows="3" placeholder="Ej: 300g arroz, 1kg marisco, 1l caldo..."></textarea>
+                    <span asp-validation-for="Ingredientes" class="text-danger"></span>
+                </div>
+                @* Campo: Instrucciones *@
+                <div class="form-group mb-4">
+                    <label asp-for="InstruccionesReceta" class="control-label">Instrucciones</label>
+                    <textarea asp-for="InstruccionesReceta" class="form-control" rows="5" placeholder="Paso a paso, sé claro y conciso."></textarea>
+                    <span asp-validation-for="InstruccionesReceta" class="text-danger"></span>
+                </div>
+                <div class="d-grid gap-2">
+                    @* Botón para publicar la receta *@
+                    <button type="submit" class="btn btn-success-dark btn-lg">
+                        <i class="fas fa-utensils"></i> Publicar Receta
+                    </button>
+                    @* Botón para volver a la lista de recetas *@
+                    <a asp-action="Index" class="btn btn-outline-secondary">Volver a la lista de Recetas</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<style>
+    /* Estilos para la vista CrearReceta.cshtml */
+    /* Botón verde oscuro personalizado */
+    .btn-success-dark {
+        background-color: #198754;
+        border-color: #198754;
+        color: #fff;
+    }
+
+    .btn-success-dark:hover {
+        background-color: #157347;
+        border-color: #157347;
+        color: #fff;
+    }
+</style>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

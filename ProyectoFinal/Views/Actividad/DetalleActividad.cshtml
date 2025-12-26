@@ -1,0 +1,126 @@
+﻿@* 
+    DetalleActividad.cshtml
+    Vista para mostrar el detalle de una actividad.
+    Incluye información de la actividad, anfitrión, participantes, detalles adicionales y acciones de usuario.
+*@
+
+@using ProyectoFinal.Models.ViewModels.ActividadViewModel
+@model DetalleActividadViewModel
+
+@{
+    // Obtiene el ID del usuario actual desde la sesión
+    var usuarioActualId = Context.Session.GetInt32("IdUsuario");
+    // Determina si el usuario participa en la actividad
+    var usuarioParticipa = Model.ParticipantesActividad.Any(p => p.FkUsuario == usuarioActualId);
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<main class="actividad-detalle container mt-4">
+    <div class="row">
+        <div class="col-md-7 mb-4">
+            @* Imagen principal de la actividad *@
+            <section class="card shadow" style="border:2px solid;">
+                <img src="@Model.actividadVM.Imagen" 
+                     alt="Imagen de la actividad" 
+                     class="hero-img img-fluid"
+                     style="height: 400px; object-fit: cover; width: 100%;">
+            </section>
+        </div>
+        <div class="col-md-5 mb-4">
+            @* Información principal de la actividad y anfitrión *@
+            <section class="info-actividad" id="top">
+                <div class="card p-3 shadow">
+                    <div class="actividad-card">
+                        <h2 class="titulo-actividad mb-3">@Model.actividadVM.NomActividad</h2>
+                        <div class="actividad-usuario text-center mb-4">
+                            <a class="col-md-4" asp-controller="Usuario" asp-action="PerfilUsuario" style="color:black; text-decoration:none;"
+                               asp-route-id="@Model.AnfitrionVM.IdUsuario">
+                                <img src="@Model.AnfitrionVM.FotoPerfil" 
+                                     alt="Foto del usuario" 
+                                     class="usuario-img rounded-circle d-block mx-auto mb-2" 
+                                     style="width: 80px; height: 80px; object-fit: cover;">
+                                <span class="usuario-nombre fw-bold">@Model.AnfitrionVM.UserName</span>
+                            </a>
+                        </div>
+                        <hr />
+                        <div class="actividad-datos mb-4">
+                            <h6 class="fw-bold mt-3">Número de Parcticipantes</h6>
+                            <p class="mb-1"><i class="icono grupo"></i> @Model.actividadVM.MaxParticipantes personas</p>
+                            <h6 class="fw-bold mt-3">Duración</h6>
+                            <p><i class="icono tiempo"></i> @Model.actividadVM.DuracionMins minutos</p>
+                        </div>
+                        <hr />
+                        <h6 class="fw-bold mt-3">Descripción</h6>
+                        <p class="actividad-descripcion">
+                            @Model.actividadVM.Descripcion
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+    <hr class="my-4">
+    <h4 class="mb-3">Detalles Adicionales</h4>
+    <section class="actividad-info-extra row g-4">
+        <div class="col-md-6 col-lg-4">
+            @* Ubicación de la actividad *@
+            <div class="card p-3 h-100">
+                <h6 class="fw-bold mb-2">Ubicación</h6>
+                <div class="info-ubicacion d-flex align-items-center">
+                    <i class="icono ubicacion me-2"></i>
+                    <span>@Model.actividadVM.Ubicacion</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+            @* Idioma de la actividad *@
+            <div class="card p-3 h-100">
+                <h6 class="fw-bold mb-2">Idioma</h6>
+                <div class="info-idioma d-flex align-items-center">
+                    <i class="icono idioma me-2"></i>
+                    <span>@Model.IdiomaVM.Idioma1</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+            @* Participantes apuntados *@
+            <div class="card p-3 h-100">
+                <h6 class="fw-bold mb-2">Participantes Apuntados</h6>
+                <div class="info-idioma d-flex align-items-center">
+                    <i class="icono idioma me-2"></i>
+                    <span> @Model.ParticipantesActividad.Count / @Model.actividadVM.MaxParticipantes</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <hr class="my-4">
+    <section class="botones my-4">
+        @* Botón para acceder al chat grupal si el usuario participa o es anfitrión *@
+        @if (usuarioParticipa || Model.AnfitrionVM.IdUsuario == Context.Session.GetInt32("IdUsuario"))
+        {
+            <a asp-controller="Chat" asp-action="Chat" asp-route-idActividad="@Model.actividadVM.IdActividad" class="btn btn-primary btn-chat me-3">Chat Grupal</a>
+        }
+        @* Botón para unirse a la actividad si no es anfitrión y no está apuntado *@
+        @if (Model.AnfitrionVM.IdUsuario != Context.Session.GetInt32("IdUsuario"))
+        {
+            if (usuarioParticipa)
+            {
+                <button class="btn btn-success me-3" disabled>Apuntado</button>
+            }
+            else
+            {
+                <a asp-controller="Actividad" asp-action="UnirseActividad" asp-route-idActividad="@Model.actividadVM.IdActividad"
+                   class="btn btn-secondary me-3">Unirme</a>
+            }
+        }
+        @* Botón para volver al índice de actividades *@
+        <a asp-controller="Actividad" asp-action="Index" class="btn btn-secondary" style="background-color:darkred;">Atrás</a>
+    </section>
+</main>

@@ -1,0 +1,156 @@
+﻿@* 
+    Help.cshtml
+    Vista para el Centro de Ayuda.
+    Incluye buscador, preguntas frecuentes (FAQ) y estilos personalizados para la sección de ayuda.
+*@
+
+@{
+    ViewData["Title"] = "Centro de Ayuda";
+}
+
+<style>
+    /* Fondo del encabezado de ayuda */
+    .header-bg {
+        background: linear-gradient(180deg, #C21807 0%, #E53935 100%);
+        padding: 40px 0;
+        text-align: center;
+        color: white;
+    }
+    /* Caja de búsqueda */
+    .search-box {
+        max-width: 650px;
+        margin: auto;
+        margin-top: 20px;
+    }
+    /* Sección de preguntas frecuentes */
+    .faq-section {
+        max-width: 900px;
+        margin: auto;
+        margin-top: 40px;
+        margin-bottom: 60px;
+    }
+    .faq-title {
+        font-weight: bold;
+        font-size: 1.3rem;
+        margin-bottom: 15px;
+    }
+    .accordion-button {
+        font-weight: 500;
+        background-color: white;
+        color: #222;
+    }
+    .accordion-button:hover {
+        background-color: #f8f8f8;
+    }
+    .accordion-body {
+        background-color: #fff5f9;
+        font-size: 0.95rem;
+    }
+</style>
+
+<div class="header-bg">
+    <h1><strong>¿Qué estás buscando?</strong></h1>
+    <div class="search-box">
+        <input type="text" class="form-control form-control-lg" placeholder="Escribe tu consulta aquí...">
+    </div>
+    <p class="mt-3">
+        ✨ Cuanto más expliques, mejor podremos ayudarte. ¡Intenta escribir una oración completa!
+    </p>
+</div>
+
+<div class="faq-section">
+    <h3 class="faq-title">Preguntas Frecuentes</h3>
+    <div class="accordion" id="faqAccordion">
+        @* Pregunta frecuente 1 *@
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="heading1">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="false" aria-controls="faq1">
+                    ❓ ¿Por qué no puedo iniciar sesión en mi cuenta?
+                </button>
+            </h2>
+            <div id="faq1" class="accordion-collapse collapse" aria-labelledby="heading1" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    · Email o contraseña incorrectos <br>
+                    · Cuenta no verificada <br>
+                    · Sesión expirada <br>
+                    · Cookies del navegador deshabilitadas
+                </div>
+            </div>
+        </div>
+        @* Pregunta frecuente 2 *@
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="heading2">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">
+                    🗂️ ¿Cómo funcionan las actividades?
+                </button>
+            </h2>
+            <div id="faq2" class="accordion-collapse collapse" aria-labelledby="heading2" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    Puedes ver todas las actividades en la página de Actividades.
+                    Únete con un solo clic y revisa el anfitrión, idioma, participantes y ubicación.
+                </div>
+            </div>
+        </div>
+        @* Pregunta frecuente 3 *@
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="heading3">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">
+                    🌐 ¿Cómo creo una nueva actividad?
+                </button>
+            </h2>
+            <div id="faq3" class="accordion-collapse collapse" aria-labelledby="heading3" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    1. Ve a “Mis Actividades” <br>
+                    2. Haz clic en “Crear Actividad” <br>
+                    3. Completa nombre, descripción, ubicación, idioma y fecha <br>
+                    4. Sube una imagen <br>
+                    5. Publicar ✔
+                </div>
+            </div>
+        </div>
+        @* Pregunta frecuente 4 *@
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="heading4">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">
+                    👤 ¿Cómo actualizo mi perfil?
+                </button>
+            </h2>
+            <div id="faq4" class="accordion-collapse collapse" aria-labelledby="heading4" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    Ve a Perfil → Editar. Puedes cambiar tu avatar, información personal, idiomas, descripción y más.
+                </div>
+            </div>
+        </div>
+        @* Pregunta frecuente 5 *@
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="heading6">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false" aria-controls="faq5">
+                    📅 ¿Cómo cancelo mi participación?
+                </button>
+            </h2>
+            <div id="faq5" class="accordion-collapse collapse" aria-labelledby="heading5" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    Ingresa a la actividad y haz clic en “Salir de la actividad”.
+                    Tu participación se eliminará automáticamente.
+                </div>
+            </div>
+        </div>
+        @* Pregunta frecuente 6 *@
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="heading6">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq6" aria-expanded="false" aria-controls="faq6">
+                    📞 ¿Necesitas hacer otra consulta?
+                </button>
+            </h2>
+            <div id="faq6" class="accordion-collapse collapse" aria-labelledby="heading6">
+                <div class="accordion-body">
+                    Puedes contactarnos al siguiente número:
+                    <span style="display:inline-flex; align-items:center; gap:4px;">
+                        <i class="bi bi-telephone-fill" style="font-size:1rem; color:#C21807;"></i>
+                        <span>+34 600 123 456</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

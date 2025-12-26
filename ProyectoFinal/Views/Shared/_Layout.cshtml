@@ -1,0 +1,179 @@
+﻿@*
+    _Layout.cshtml
+    Layout principal de la aplicación.
+    Incluye la estructura base, navegación, menú lateral, buscador, scripts y renderizado de vistas parciales.
+*@
+
+@using System.IO
+@using System.Linq
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment Env
+
+@{
+    // Variables de sesión y estado de usuario
+    var isLoggedIn = Context.Session.GetInt32("IdUsuario") != null;
+    var userName = Context.Session.GetString("UserName") ?? "Usuario";
+    var userEmail = Context.Session.GetString("UserEmail") ?? "";
+    var sessionId = Context.Session.GetInt32("IdUsuario");
+    var controlsFlag = Context.Session.GetString("Controls") ?? "blocked";
+    var profileComplete = Context.Session.GetString("ProfileComplete") ?? "false";
+    // Imagen de perfil desde sesión o fallback
+    string profileUrl = Context.Session.GetString("ProfileImageUrl");
+    // Contexto de navegación actualmente
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? string.Empty;
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? string.Empty;
+    bool isOnModificarPerfil = string.Equals(currentController, "Usuario", StringComparison.OrdinalIgnoreCase)
+        && string.Equals(currentAction, "ModificarPerfil", StringComparison.OrdinalIgnoreCase);
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - ProyectoFinal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="stylesheet" href="~/css/search.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    @RenderSection("Styles", required: false)
+</head>
+<body class="layout-vertical @(ViewData["BodyClass"])">
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-red fixed-top">
+            <div class="container-fluid d-flex justify-content-between align-items-center flex-wrap">
+                @* Botón menú lateral (solo si está logueado y perfil completo) *@
+                @if (isLoggedIn && profileComplete == "true")
+                {
+                    var togglerAttrs = controlsFlag == "blocked"
+                    ? "disabled aria-disabled=\"true\" title=\"Completa tu perfil para navegar\"" : "";
+                    <button class="btn btn-outline-light me-2" type="button"
+                            data-bs-toggle="offcanvas" data-bs-target="#sidebarMenu"
+                            aria-controls="sidebarMenu" aria-label="Abrir menú" @Html.Raw(togglerAttrs)>
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                }
+                @* Logo principal *@
+                <a class="brand-title" asp-area="" asp-controller="Actividad" asp-action="Index">
+                    <img class="brand-img" src="~/img/Logo.png" alt="Intercambio cultural" />
+                </a>
+                @* Buscador (solo si está logueado y perfil completo) *@
+                @if (isLoggedIn && profileComplete == "true")
+                {
+                    <form class="search-form mx-auto position-relative">
+                        <input id="searchInput"
+                            class="form-control search-input"
+                            type="search"
+                            placeholder="Buscar actividades o personas"
+                            autocomplete="off">
+                        <div id="searchResults" class="search-dropdown d-none"></div>
+                    </form>
+                }
+                @* Dropdown usuario (solo si está logueado y perfil completo) *@
+                @if (isLoggedIn && profileComplete == "true")
+                {
+                    <div class="dropdown user-dropdown ms-auto">
+                        <a class="btn btn-outline-light dropdown-toggle d-flex align-items-center"
+                           href="#" role="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                            <img src="@profileUrl" alt="Avatar" class="avatar-img me-2"> Hola, @userName
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end bg-red text-white text-center" aria-labelledby="userDropdown">
+                            <li>
+                                <a class="dropdown-item p-1"
+                                   asp-controller="Usuario" asp-action="PerfilUsuario" asp-route-id="@(sessionId ?? 0)">
+                                    Ver Perfil
+                                </a>
+                            </li>
+                            <li>
+                                <form asp-controller="Home" asp-action="Logout" method="post" class="dropdown-item p-1">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-primary w-100 btn-sm">Cerrar sesión</button>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
+                }
+            </div>
+        </nav>
+    </header>
+    @* Menú lateral (offcanvas) solo si está logueado *@
+    @if (isLoggedIn)
+    {
+        <div class="offcanvas offcanvas-start bg-red text-white" tabindex="-1" id="sidebarMenu" aria-labelledby="sidebarMenuLabel">
+            <div class="offcanvas-header">
+                <h5 class="offcanvas-title" id="sidebarMenuLabel">Menú</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+            </div>
+            <div class="offcanvas-body d-flex flex-column justify-content-between">
+                <div class="profile-header text-center">
+                    <img src="@profileUrl" alt="Avatar" class="avatar-img mb-2">
+                    <h5>@userName</h5>
+                    @if (!string.IsNullOrEmpty(userEmail))
+                    {
+                        <p>@userEmail</p>
+                    }
+                </div>
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link text-white @(controlsFlag == "blocked" ? "disabled" : "")"
+                           asp-controller="Actividad" asp-action="Index"><i class="bi bi-calendar-event me-2"></i>Actividades</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white @(controlsFlag == "blocked" ? "disabled" : "")"
+                           asp-controller="Receta" asp-action="Receta"><i class="bi bi-book me-2"></i>Recetas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white @(controlsFlag == "blocked" ? "disabled" : "")"
+                           asp-controller="Usuario" asp-action="PerfilUsuario" asp-route-id="@(sessionId ?? 0)"><i class="bi bi-person me-2"></i>Perfil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white @(controlsFlag == "blocked" ? "disabled" : "")"
+                           asp-controller="Help" asp-action="Help"><i class="bi bi-info-circle "></i> Ayuda</a>
+                    </li>
+                    <li>
+                    <a class="nav-link text-white @(controlsFlag == "blocked" ? "disabled" : "")"
+                       asp-controller="Ajustes" asp-action="Ajustes"><i class=" bi bi-gear me-2 "></i>Ajustes</a>
+                    </li>
+                </ul>
+                <form asp-controller="Home" asp-action="Logout" method="post" class="logout-button mt-3">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-primary w-100">Cerrar sesión</button>
+                </form>
+            </div>
+        </div>
+    }
+    @* Contenedor principal scrollable *@
+    <main role="main" id="content-shell">
+        <div class="container py-3">
+            @RenderBody()
+        </div>
+    </main>
+    <footer class="footer fixed-bottom">
+        <div class="footer-right">
+            © 2025 - ProyectoFinal
+            <a href="/Help/Help" class="ms-3 text-white">Ayuda</a>
+        </div>
+    </footer>
+    @* Redirección forzada si el perfil está bloqueado y no está en ModificarPerfil *@
+    @if (isLoggedIn && controlsFlag == "blocked" && !isOnModificarPerfil)
+    {
+        <script>
+            (function () {
+                var id = '@(sessionId ?? 0)';
+                try {
+                    var href = '/Usuario/ModificarPerfil?id=' + encodeURIComponent(id);
+                    var path = window.location.pathname.toLowerCase();
+                    var hrefPath = href.split('?')[0].toLowerCase();
+                    if (path !== hrefPath) {
+                        window.location.replace(href);
+                    }
+                } catch { }
+            })();
+        </script>
+    }
+    <script src="~/lib/jquery/dist/jquery.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/login-register.js"></script>
+    <script src="~/js/search.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

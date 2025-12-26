@@ -1,0 +1,108 @@
+﻿@* 
+    Receta.cshtml
+    Vista para mostrar el listado de recetas recientes.
+    Incluye tarjetas modernas con información de la receta, autor y botón de detalles.
+*@
+
+@model IEnumerable<ProyectoFinal.Models.ViewModels.RecetaViewModel.RecetaViewModel>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <h2 class="text-secondary">Recetas Recientes</h2>
+        @* Botón para crear una nueva receta *@
+        <a asp-action="CrearReceta" asp-controller="Receta" class="btn btn-success">
+            <i class="fas fa-plus"></i> Crear Receta
+        </a>
+    </div>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+        @* Tarjetas de recetas *@
+        @foreach (var receta in Model)
+        {
+            <div class="col">
+                <div class="modern-card h-100 shadow-sm">
+                    <div class="card-img-top-container">
+                        <img src="@receta.ImagenUrl" class="card-img-top-custom" alt="@receta.NomReceta">
+                    </div>
+                    <div class="card-body text-center">
+                        <h5 class="card-title text-truncate">@receta.NomReceta</h5>
+                        <p class="card-text mb-2">
+                            <small class="text-muted">
+                                @receta.DuracionMinutos min | @receta.PaisOrigen
+                            </small>
+                        </p>
+                        <p class="card-text small text-muted text-start" style="height: 4.5em; overflow: hidden;">
+                            @receta.ResumenIngredientes
+                        </p>
+                        <p class="mt-3 mb-0">
+                            <small class="text-secondary">Creado por @receta.AutorNombre</small>
+                        </p>
+                    </div>
+                    <div class="card-footer bg-white border-0 pt-0 pb-3 px-3">
+                        <a href="@Url.Action("DetalleReceta", "Receta", new { id = receta.IdReceta })"
+                           class="btn btn-outline-success w-100">
+                            Ver Detalles
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    /* Estilos para el Diseño Moderno de Tarjetas */
+    .modern-card {
+        border: none;
+        border-radius: 1.5rem;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        background-color: #f0f0f0; 
+    }
+    .modern-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+    /* Contenedor de la Imagen */
+    .card-img-top-container {
+        padding: 1.5rem 1.5rem 0.5rem 1.5rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    /* Imagen Redonda */
+    .card-img-top-custom {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        max-height: 180px;
+        max-width: 180px;
+        border-radius: 10%;
+        object-fit: cover;
+        border: 4px solid #f8f9fa;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    .card-body {
+        padding: 1rem 1.5rem;
+    }
+    .card-title {
+        font-weight: 700;
+        color: #343a40;
+    }
+    .card-footer {
+        background-color: transparent !important;
+    }
+    .btn-outline-success {
+        border-radius: 0.75rem;
+        font-weight: 600;
+    }
+    .btn-success {
+        background-color: #28a745;
+        border-color: #28a745;
+    }
+</style>

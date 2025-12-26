@@ -1,0 +1,171 @@
+﻿@* 
+    TerminosCondiciones.cshtml
+    Vista para mostrar los Términos y Condiciones de la plataforma.
+    Incluye índice lateral, secciones legales y estilos específicos para la presentación del contenido legal.
+*@
+
+@{
+    ViewData["Title"] = "Términos de Servicio";
+}
+
+<style>
+    /* Contenedor principal de términos y condiciones */
+    .tos-container {
+        max-width: 1300px;
+        margin: 40px auto;
+        padding: 30px;
+        background-color: #ffffff;
+        border-radius: 1.5rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        min-height: 80vh;
+    }
+    /* Títulos y contenido */
+    .tos-header {
+        font-weight: 800;
+        color: #343a40;
+        margin-bottom: 30px;
+        border-bottom: 1px solid #e9ecef;
+        padding-bottom: 10px;
+    }
+    .tos-section-title {
+        font-weight: 700;
+        color: darkred;
+        margin-top: 40px;
+        margin-bottom: 15px;
+        padding-top: 5px;
+    }
+    .tos-subsection-title {
+        font-weight: 600;
+        color: #343a40;
+        margin-top: 25px;
+        margin-bottom: 10px;
+    }
+    /* Índice lateral */
+    .index-sidebar {
+        position: sticky;
+        top: 20px;
+        padding: 15px;
+        border-radius: 1rem;
+        background-color: #f8f9fa;
+    }
+    .index-sidebar .list-group-item {
+        border: none;
+        padding: 5px 0;
+        font-size: 0.9rem;
+        color: #495057;
+        transition: color 0.2s;
+        background-color: transparent;
+    }
+    .index-sidebar .list-group-item:hover {
+        color: #6f42c1;
+        cursor: pointer;
+    }
+    /* Bloques de resumen */
+    .summary-box {
+        background-color: #f3f3f7;
+        border-left: 5px solid #6f42c1;
+        padding: 15px 20px;
+        margin: 20px 0;
+        border-radius: 0.75rem;
+    }
+    .summary-box p {
+        margin-bottom: 0;
+        font-style: italic;
+        color: #495057;
+    }
+    .summary-box strong {
+        color: #343a40;
+    }
+</style>
+
+<div class="container tos-container">
+    <h1 class="tos-header mb-5">Términos de Servicio</h1>
+    <div class="row">
+        <div class="col-md-3">
+            @* Índice lateral de navegación *@
+            <div class="index-sidebar shadow-sm">
+                <p class="fw-bold mb-3">En este artículo</p>
+                <div class="list-group">
+                    <a class="list-group-item" href="#resumen-general">Resumen General</a>
+                    <a class="list-group-item" href="#relacion-usuario">Tu Relación con la Plataforma</a>
+                    <a class="list-group-item" href="#contenido">Tu Contenido y el de Otros</a>
+                    <a class="list-group-item" href="#plataforma">Uso de Nuestra Plataforma</a>
+                    <a class="list-group-item" href="#acuerdo">El Acuerdo</a>
+                    <a class="list-group-item" href="#cuenta">Tu Cuenta y Membresía</a>
+                    <a class="list-group-item" href="#limitacion">Limitación de Responsabilidad</a>
+                </div>
+                <hr class="my-3" />
+                <small class="text-muted">
+                    <a asp-controller="Ajustes" asp-action="Ajustes" class="text-decoration-none">
+                        <i class="bi bi-arrow-left"></i> Volver
+                    </a>
+                </small>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <p class="text-muted">
+                Última Actualización: 15/12/2025
+            </p>
+            <h2 id="resumen-general" class="tos-section-title">Resumen General de los Términos de Servicio</h2>
+            <p>
+                A continuación, se presenta un resumen de nuestros Términos de Servicio para nuestra “Plataforma” (que incluye cualquier sitio web, aplicación o servicio que ofrecemos). Debe leer el documento completo de Términos de Servicio, ya que este (y no este resumen) es nuestro acuerdo legalmente vinculante.
+            </p>
+            <div class="summary-box">
+                <p><strong>Importante:</strong> Los Términos de Servicio incluyen información sobre sus derechos legales y cubren áreas como la limitación de responsabilidad y la resolución de disputas.</p>
+            </div>
+            <h3 id="relacion-usuario" class="tos-subsection-title">Tu Relación con la Plataforma</h3>
+            <p>
+                Al usar nuestra Plataforma, usted acepta nuestros Términos de Servicio. Estos Términos constituyen un acuerdo legalmente vinculante entre usted y Intercambio Cultural.
+            </p>
+            <ul>
+                <li>Si incumple las reglas, podemos suspender o cancelar su cuenta.</li>
+                <li>La Plataforma cobra por ciertas características, y usted se compromete a pagar las tarifas correspondientes.</li>
+                <li>Usted debe usar el sentido común y el buen juicio al interactuar con otros usuarios.</li>
+            </ul>
+            <h3 id="contenido" class="tos-subsection-title">Tu Contenido y el Contenido de Otros</h3>
+            <p>
+                Usted es responsable de su <strong>"Contenido"</strong>, que significa cualquier información, material u otro contenido publicado en nuestra Plataforma.
+            </p>
+            <ul>
+                <li>Su Contenido debe cumplir con nuestros Términos de Servicio.</li>
+                <li>No somos dueños del Contenido que publica, pero requerimos una licencia para usar dicho Contenido para operar, mejorar y proteger la Plataforma.</li>
+                <li>No somos responsables por el Contenido publicado por otros miembros. Si observa Contenido inapropiado, puede reportarlo.</li>
+            </ul>
+            <h2 id="acuerdo" class="tos-section-title">1. El Acuerdo</h2>
+            <div class="summary-box">
+                <p><strong>Resumen:</strong> Usted acepta seguir las reglas básicas al usar nuestra Plataforma. Podemos cambiar estas reglas periódicamente.</p>
+            </div>
+            <h3 id="acuerdo-p1" class="tos-subsection-title">1.1 El Acuerdo.</h3>
+            <p>
+                Los términos “Plataforma”, “nosotros” y “nuestro” incluyen [Nombre de tu Plataforma] y sus afiliados. La palabra "Plataforma" se refiere a cualquier sitio web, aplicación o servicio ofrecido. Su uso de la Plataforma significa que usted acepta este Acuerdo, incluyendo nuestras políticas relacionadas. Si no está de acuerdo, no utilice nuestra Plataforma.
+            </p>
+            <h3 id="revisiones" class="tos-subsection-title">1.2 Revisiones a este Acuerdo.</h3>
+            <p>
+                Podemos modificar este Acuerdo ocasionalmente. Le notificaremos publicando la versión más actual y revisando la fecha de "Última Actualización" en la parte superior de esta página. Al continuar usando la Plataforma después de que los cambios entren en vigencia, usted acepta el Acuerdo revisado.
+            </p>
+            <h2 id="cuenta" class="tos-section-title">2. Tu Cuenta y Membresía</h2>
+            <div class="summary-box">
+                <p><strong>Resumen:</strong> Debe tener al menos 18 años para usar nuestra Plataforma. Podemos eliminar Contenido o terminar su cuenta en cualquier momento si viola este Acuerdo.</p>
+            </div>
+            <h3 id="elegibilidad" class="tos-subsection-title">2.1 Elegibilidad.</h3>
+            <p>
+                Nuestra Plataforma está disponible para cualquier persona mayor de 18 años. Usted declara tener al menos 18 años.
+            </p>
+            <h3 id="seguridad" class="tos-subsection-title">2.3 Información de Cuenta y Seguridad.</h3>
+            <p>
+                Usted es responsable de mantener la seguridad y confidencialidad de su contraseña. Le recomendamos elegir una contraseña fuerte y única. Usted es el único responsable de lo que suceda debido a su falta de seguridad o confidencialidad. Si alguien está usando su cuenta sin permiso, envíenos un correo electrónico.
+            </p>
+            <h2 id="limitacion" class="tos-section-title">8. Limitación de Responsabilidad</h2>
+            <div class="summary-box">
+                <p><strong>Resumen:</strong> Nuestra Plataforma se proporciona “tal cual” y no ofrecemos garantías de ningún tipo. Nuestra responsabilidad está limitada a lo máximo permitido por la ley aplicable.</p>
+            </div>
+            <h3 id="descargo" class="tos-subsection-title">8.1 Descargo de Garantía.</h3>
+            <p>
+                Nuestra Plataforma se proporciona “tal cual” y “según disponibilidad”. En la máxima medida permitida por la ley aplicable, renunciamos a todas las garantías y condiciones de cualquier tipo, incluidas, entre otras, las garantías implícitas de comerciabilidad y adecuación para un propósito particular.
+            </p>
+            <p>
+                <small class="text-muted">La ley en algunos países puede otorgarle derechos adicionales, pero la duración de dichos derechos estará limitada en la medida máxima permitida por dicha ley.</small>
+            </p>
+        </div>
+    </div>
+</div>

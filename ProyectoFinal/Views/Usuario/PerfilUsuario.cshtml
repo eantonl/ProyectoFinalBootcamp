@@ -1,0 +1,197 @@
+@* 
+    PerfilUsuario.cshtml
+    Vista para mostrar el perfil de usuario.
+    Incluye resumen de perfil, actividad, comentarios, recetas, insignias y acciones para el propietario.
+*@
+
+@model ProyectoFinal.Models.ViewModels.PerfilUsuarioViewModel
+
+@{
+    ViewData["Title"] = "Perfil de " + Model.UserName;
+    Layout = "_Layout";
+}
+
+<div class="container py-4">
+    <div class="row g-4">
+        @* IZQUIERDA: perfil resumen *@
+        <aside class="col-md-3">
+            <div class="card">
+                <img src="@(Model.ProfileImageUrl ?? Url.Content("~/img/default-avatar.png"))"
+                     class="card-img-top rounded-circle p-3"
+                     alt="Avatar de @Model.UserName"
+                     style="object-fit:cover; width:220px; height:220px; margin:auto;" />
+                <div class="card-body">
+                    <h5 class="card-title">@Model.UserName</h5>
+                    <p class="mb-1"><strong>Nombre:</strong> @Model.UserName</p>
+                    @if (Model.IsOwner && !string.IsNullOrEmpty(Model.Email))
+                    {
+                        <p class="mb-1"><strong>Email:</strong> @Model.Email</p>
+                    }
+                    @if (!string.IsNullOrEmpty(Model.Address))
+                    {
+                        <p class="mb-1"><strong>Dirección:</strong> @Model.Address</p>
+                    }
+                    @if (Model.Languages?.Any() == true)
+                    {
+                        <p class="mb-1"><strong>Idiomas:</strong> @string.Join(", ", Model.Languages)</p>
+                    }
+                    @if (Model.Interests?.Any() == true)
+                    {
+                        <p class="mb-1"><strong>Intereses:</strong> @string.Join(" – ", Model.Interests.Take(5))</p>
+                    }
+                    @* Sobre mí *@
+                    @if (!string.IsNullOrEmpty(Model.AboutMe))
+                    {
+                        <p class="mt-3"><strong>Sobre mí:</strong></p>
+                        <p class="text-muted">@Model.AboutMe</p>
+                    }
+                </div>
+            </div>
+        </aside>
+        @* CENTRO: modal con pestañas de actividad, comentarios y recetas *@
+        <section class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Actividad de @Model.UserName</h5>
+                    <button type="button" class="btn btn-outline-primary mb-3" data-bs-toggle="modal" data-bs-target="#perfilModal">
+                        Ver detalles
+                    </button>
+                    @* Modal de detalles *@
+                    <div class="modal fade" id="perfilModal" tabindex="-1" aria-labelledby="perfilModalLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-lg modal-dialog-centered">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="perfilModalLabel">Actividad de @Model.UserName</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <ul class="nav nav-tabs" id="perfilTabs" role="tablist">
+                                        <li class="nav-item" role="presentation">
+                                            <button class="nav-link active" id="comentarios-tab" data-bs-toggle="tab" data-bs-target="#comentarios" type="button" role="tab" aria-controls="comentarios" aria-selected="true">
+                                                Comentarios (@(Model.Comments?.Count ?? 0))
+                                            </button>
+                                        </li>
+                                        <li class="nav-item" role="presentation">
+                                            <button class="nav-link" id="actividades-tab" data-bs-toggle="tab" data-bs-target="#actividades" type="button" role="tab" aria-controls="actividades" aria-selected="false">
+                                                Actividades (@(Model.Activities?.Count ?? 0))
+                                            </button>
+                                        </li>
+                                        <li class="nav-item" role="presentation">
+                                            <button class="nav-link" id="recetas-tab" data-bs-toggle="tab" data-bs-target="#recetas" type="button" role="tab" aria-controls="recetas" aria-selected="false">
+                                                Recetas (@(Model.Recipes?.Count ?? 0))
+                                            </button>
+                                        </li>
+                                    </ul>
+                                    <div class="tab-content mt-3">
+                                        @* Comentarios del usuario *@
+                                        <div class="tab-pane fade show active" id="comentarios" role="tabpanel" aria-labelledby="comentarios-tab">
+                                            @if (Model.Comments?.Any() == true)
+                                            {
+                                                <ul class="list-group">
+                                                    @foreach (var c in Model.Comments)
+                                                    {
+                                                        <li class="list-group-item d-flex justify-content-between align-items-start">
+                                                            <div class="ms-2 me-auto">
+                                                                <div class="fw-bold small text-muted">@c.CreatedAt.ToString("g")</div>
+                                                                <div class="mt-1">@c.Text</div>
+                                                            </div>
+                                                            <span class="badge bg-light text-dark rounded-pill">
+                                                                <i class="bi bi-heart-fill text-danger me-1"></i> @c.Likes
+                                                            </span>
+                                                        </li>
+                                                    }
+                                                </ul>
+                                            }
+                                            else
+                                            {
+                                                <div class="text-muted">No hay comentarios.</div>
+                                            }
+                                        </div>
+                                        @* Actividades creadas por el usuario *@
+                                        <div class="tab-pane fade" id="actividades" role="tabpanel" aria-labelledby="actividades-tab">
+                                            @if (Model.Activities?.Any() == true)
+                                            {
+                                                <ul class="list-group">
+                                                    @foreach (var a in Model.Activities)
+                                                    {
+                                                        <li class="list-group-item">
+                                                            <a asp-controller="Actividad" asp-action="DetalleActividad" asp-route-idActividad="@a.Id">@a.Title</a>
+                                                            <div class="text-muted small">@a.Date.ToString("d")</div>
+                                                        </li>
+                                                    }
+                                                </ul>
+                                            }
+                                            else
+                                            {
+                                                <div class="text-muted">No hay actividades creadas.</div>
+                                            }
+                                        </div>
+                                        @* Recetas creadas por el usuario *@
+                                        <div class="tab-pane fade" id="recetas" role="tabpanel" aria-labelledby="recetas-tab">
+                                            @if (Model.Recipes?.Any() == true)
+                                            {
+                                                <ul class="list-group">
+                                                    @foreach (var r in Model.Recipes)
+                                                    {
+                                                        <li class="list-group-item">
+                                                            <a asp-controller="Receta" asp-action="DetalleReceta" asp-route-id="@r.Id">@r.Title</a>
+                                                            <div class="text-muted small">Publicado: @r.PublishedAt.ToString("d")</div>
+                                                        </li>
+                                                    }
+                                                </ul>
+                                            }
+                                            else
+                                            {
+                                                <div class="text-muted">No hay recetas publicadas.</div>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    @* /Modal *@
+                </div>
+            </div>
+        </section>
+        @* DERECHA: acciones para el propietario del perfil *@
+        <aside class="col-md-3">
+            @if (Model.IsOwner)
+            {
+                <div class="d-grid gap-2">
+                    <a asp-controller="Usuario" asp-action="ModificarPerfil" asp-route-id="@Model.UserId" class="btn btn-success w-100 btn-lg">Modificar Perfil</a>
+                    <form asp-controller="Home" asp-action="Logout" method="post">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-primary w-100 btn-lg">Cerrar Sesión</button>
+                    </form>
+                </div>
+            }
+        </aside>
+        @* Insignias del usuario *@
+        <div class="col-12 mt-4">
+            <div class="card">
+                <div class="card-body">
+                    <h6 class="card-subtitle mb-2 text-muted">Insignias</h6>
+                    @if (Model.Badges?.Any() == true)
+                    {
+                        <div class="d-flex flex-wrap gap-2">
+                            @foreach (var b in Model.Badges)
+                            {
+                                <div class="badge bg-light text-dark p-2 border">
+                                    <strong>@b.Name</strong> — Nivel @b.Level
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-muted">No hay insignias asignadas.</div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

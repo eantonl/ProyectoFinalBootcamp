@@ -1,0 +1,69 @@
+﻿/*
+
+search.css
+
+Archivo de estilos para el componente de búsqueda/autocompletado.
+
+Proporciona estilos para el dropdown de resultados, ítems de búsqueda y estados vacíos.
+
+*/
+
+/* ==================================
+   Dropdown de resultados de búsqueda
+   ================================== */
+
+.search-dropdown {
+    position: absolute;
+    top: 110%;
+    left: 0;
+    right: 0;
+    background: #f2f2f2;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.2);
+    z-index: 2000;
+    overflow: hidden;
+}
+
+/* ========================================
+   Ítem individual de resultado de búsqueda
+   ======================================== */
+
+.search-item {
+    display: flex;
+    gap: 12px;
+    padding: 10px 14px;
+    cursor: pointer;
+    align-items: center;
+}
+
+.search-item:hover {
+    background: #e6e6e6;
+}
+
+.search-item img {
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.search-item strong {
+    display: block;
+    font-size: 0.95rem;
+}
+
+.search-item .muted {
+    font-size: 0.8rem;
+    opacity: 0.7;
+}
+
+/* =============================
+   Estado vacío (sin resultados)
+   ============================= */
+
+.empty {
+    padding: 12px;
+    text-align: center;
+    font-size: 0.9rem;
+    opacity: 0.6;
+}

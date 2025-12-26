@@ -1,0 +1,65 @@
+﻿@* 
+    Index.cshtml
+    Vista para login y registro de usuario.
+    Incluye formularios de inicio de sesión y registro, validaciones y scripts para alternar vistas.
+*@
+
+@{
+    ViewData["Title"] = "Login";
+    Layout = "_Layout";
+    ViewData["BodyClass"] = "login-background"; // Clase de fondo solo para Index
+}
+
+<div class="custom-modal-centered">
+    <div class="modal-dialog login">
+        <div class="modal-content p-4">
+            @* Antiforgery token para login/register *@
+            @Html.AntiForgeryToken()
+            @* Vista de login *@
+            <div id="login-view">
+                <h4 class="mb-3">Iniciar sesión</h4>
+                <div class="error" id="login-error" role="alert" aria-live="polite"></div>
+                <input id="email_login" type="email" class="form-control" placeholder="Email" autocomplete="email" />
+                <input id="password_login" type="password" class="form-control" placeholder="Password" autocomplete="current-password" />
+                <div class="mt-4">
+                    <button class="btn-login w-100" id="btn-login">LOGIN</button>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <a href="#" id="show-register" class="link-danger">¿Buscas crear una cuenta?</a>
+                </div>
+            </div>
+            @* Vista de registro *@
+            <div id="register-view" class="d-none">
+                <h4 class="mb-3">Crear cuenta</h4>
+                <div class="error" id="register-error" role="alert" aria-live="polite"></div>
+                <input id="username_reg" type="text" class="form-control" placeholder="Usuario (sin espacios)" autocomplete="username" />
+                <input id="email_reg" type="email" class="form-control" placeholder="Email" autocomplete="email" />
+                <input id="password_reg" type="password" class="form-control" placeholder="Password" autocomplete="new-password" />
+                <input id="password_confirmation" type="password" class="form-control" placeholder="Confirmar Password" autocomplete="new-password" />
+                <div class="mt-4">
+                    <button class="btn-login w-100" id="btn-register">REGISTRAR</button>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <a href="#" id="show-login" class="link-danger">¿Ya tienes cuenta? Inicia sesión</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Alternar entre vistas de login y registro
+        document.getElementById("show-register").addEventListener("click", function (e) {
+            e.preventDefault();
+            document.getElementById("login-view").classList.add("d-none");
+            document.getElementById("register-view").classList.remove("d-none");
+        });
+        document.getElementById("show-login").addEventListener("click", function (e) {
+            e.preventDefault();
+            document.getElementById("register-view").classList.add("d-none");
+            document.getElementById("login-view").classList.remove("d-none");
+        });
+    </script>
+    <script src="~/js/login-register.js"></script>
+}

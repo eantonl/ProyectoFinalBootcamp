@@ -1,0 +1,169 @@
+@* 
+    ModificarPerfil.cshtml
+    Vista para modificar el perfil de usuario.
+    Incluye formulario con validaciones, selección de intereses, idiomas, países y carga de imagen de perfil.
+*@
+
+@model ProyectoFinal.Models.ViewModels.ModificarPerfilViewModel
+
+@{
+    ViewData["Title"] = "Modificar perfil";
+    Layout = "_Layout";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body">
+                    <h4>Modificar perfil</h4>
+                    @* Formulario de modificación de perfil *@
+                    <form id="perfil-form" asp-controller="Usuario" asp-action="ModificarPerfil" method="post" enctype="multipart/form-data">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" asp-for="IdUsuario" />
+                        @* Mostrar errores del modelo *@
+                        @if (!ViewData.ModelState.IsValid)
+                        {
+                            <div class="alert alert-danger">
+                                <ul class="mb-0">
+                                    @foreach (var kv in ViewData.ModelState)
+                                    {
+                                        foreach (var err in kv.Value.Errors)
+                                        {
+                                            <li>@err.ErrorMessage</li>
+                                        }
+                                    }
+                                </ul>
+                            </div>
+                        }
+                        <div id="client-errors" style="display:none;" class="alert alert-danger"></div>
+                        <div class="mb-3">
+                            <label class="form-label">Nombre de usuario (no editable)</label>
+                            <input class="form-control" value="@Model.UserName" disabled />
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label">Email</label>
+                            <input asp-for="Email" class="form-control" />
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="FchNacim" class="form-label">Fecha de nacimiento</label>
+                            <input asp-for="FchNacim" type="date" class="form-control" />
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="FkPaisOrigen" class="form-label">País de origen *</label>
+                            <select asp-for="FkPaisOrigen" asp-items="Model.Countries" class="form-select" required>
+                                <option value="">-- Selecciona un país --</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="FkPaisResidencia" class="form-label">País de residencia *</label>
+                            <select asp-for="FkPaisResidencia" asp-items="Model.Countries" class="form-select" required>
+                                <option value="">-- Selecciona un país --</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Intereses</label>
+                            <div class="row">
+                                @foreach (var interes in Model.Intereses)
+                                {
+                                    var isChecked = Model.SelectedInteresIds.Contains(interes.IdInteres);
+                                    <div class="col-12 col-md-6">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" name="SelectedInteresIds" value="@interes.IdInteres" @(isChecked ? "checked" : "") />
+                                            <label class="form-check-label">@interes.NomInteres</label>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Idiomas (selecciona hasta 5; el primero es obligatorio) *</label>
+                            <div class="row g-2">
+                                @for (int i = 0; i < 5; i++)
+                                {
+                                    <div class="col-12 col-md-6">
+                                        <select name="SelectedLanguageIds[@i]" class="form-select">
+                                            <option value="0">-- Selecciona idioma --</option>
+                                            @foreach (var l in Model.Languages)
+                                            {
+                                                var val = int.Parse(l.Value);
+                                                var sel = Model.SelectedLanguageIds != null && i < Model.SelectedLanguageIds.Length && Model.SelectedLanguageIds[i] == val;
+                                                <option value="@l.Value" selected="@(sel ? "selected" : null)">@l.Text</option>
+                                            }
+                                        </select>
+                                    </div>
+                                }
+                            </div>
+                            @if (ViewData.ModelState["SelectedLanguageIds"]?.Errors?.Count > 0)
+                            {
+                                <div class="text-danger small mt-1">@ViewData.ModelState["SelectedLanguageIds"].Errors[0].ErrorMessage</div>
+                            }
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="SobreMi" class="form-label">Sobre mi</label>
+                            <textarea asp-for="SobreMi" class="form-control"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="ProfileImageFile" class="form-label">Imagen de perfil (opcional)</label>
+                            <input asp-for="ProfileImageFile" type="file" class="form-control" accept="image/*" />
+                            @if (!string.IsNullOrEmpty(Model.ProfileImageUrl))
+                            {
+                                <div class="mt-2">
+                                    <img src="@Model.ProfileImageUrl" alt="Perfil" style="width:120px; height:120px; object-fit:cover;" />
+                                </div>
+                            }
+                        </div>
+                        <div class="d-flex gap-2">
+                            @if (!Model.JustVisiting)
+                            {
+                                <button type="submit" asp-controller="Usuario" asp-action="ModificarPerfil" class="btn btn-primary">Continuar</button>
+                                <button type="submit" formaction="@Url.Action("Logout", "Home")" formmethod="post" class="btn btn-secondary">Cerrar sesión</button>
+                            }
+                            else
+                            {
+                                <button type="submit" asp-controller="Usuario" asp-action="ModificarPerfil" class="btn btn-primary">Guardar</button>
+                                <a asp-controller="Usuario" asp-action="PerfilUsuario" asp-route-id="@Model.IdUsuario" class="btn btn-secondary">Cerrar</a>
+                            }
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Validación cliente para campos obligatorios antes de enviar el formulario
+        (function(){
+            var form = document.getElementById('perfil-form');
+            if (!form) return;
+            form.addEventListener('submit', function(e){
+                var submitter = document.activeElement;
+                var action = submitter && submitter.getAttribute ? submitter.getAttribute('formaction') : null;
+                if (action) return; // skip client validation for special actions
+
+                var errors = [];
+                var paisOrigen = form.querySelector('select[name="FkPaisOrigen"]');
+                var paisResid = form.querySelector('select[name="FkPaisResidencia"]');
+                var firstLang = form.querySelector('select[name="SelectedLanguageIds[0]"]');
+
+                // Validar selección de país de origen
+                if (paisOrigen && !paisOrigen.value) errors.push('Debes seleccionar un país de origen.');
+                // Validar selección de país de residencia
+                if (paisResid && !paisResid.value) errors.push('Debes seleccionar un país de residencia.');
+                // Validar que el primer idioma sea obligatorio
+                if (firstLang && (!firstLang.value || firstLang.value === '0')) errors.push('El primer idioma es obligatorio.');
+
+                // Si hay errores, mostrar mensajes y prevenir el envío del formulario
+                if (errors.length > 0) {
+                    e.preventDefault();
+                    var box = document.getElementById('client-errors');
+                    box.style.display = 'block';
+                    box.innerHTML = '<ul class="mb-0"><li>' + errors.join('</li><li>') + '</li></ul>';
+                    window.scrollTo({top: box.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth'});
+                }
+            });
+        })();
+    </script>
+}

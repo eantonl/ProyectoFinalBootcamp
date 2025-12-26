@@ -1,0 +1,107 @@
+﻿@* 
+    CrearActividad.cshtml
+    Vista para la creación de una nueva actividad.
+    Incluye formulario con validaciones, selección de intereses, idiomas, imagen y vista previa.
+*@
+
+@using ProyectoFinal.Models.ViewModels.ActividadViewModel
+@using System.Linq
+@model CrearActividadViewModel
+
+@{
+    ViewData["Title"] = "Crear Actividad";
+}
+
+<form asp-action="CrearActividad" method="post" class="container mt-4" enctype="multipart/form-data" asp-antiforgery="true">
+    <h2>Crear Nueva Actividad</h2>
+    <div class="card" style="padding:10px;">
+        @* Campo: Nombre de la actividad *@
+        <div class="mb-3">
+            <label asp-for="NomActividad" class="form-label"></label>
+            <input asp-for="NomActividad" class="form-control" />
+            <span asp-validation-for="NomActividad" class="text-danger"></span>
+        </div>
+        @* Campo: Fecha de la actividad *@
+        <div class="mb-3">
+            <label asp-for="FchActividad" class="form-label">Fecha de la Actividad</label>
+            <input asp-for="FchActividad" type="date" class="form-control" />
+            <span asp-validation-for="FchActividad" class="text-danger"></span>
+        </div>
+        @* Campo: Categoría/interés de la actividad *@
+        <div class="mb-3">
+            <label asp-for="FkInteres" class="form-label">Categoría de la Actividad</label>
+            <select asp-for="FkInteres" class="form-control">
+                @foreach (Intere interes in Model.InteresesDisponibles)
+                {
+                    <option value="@interes.IdInteres">@interes.NomInteres</option>
+                }
+            </select>
+        </div>
+        @* Campo: Duración en minutos *@
+        <div class="mb-3">
+            <label asp-for="DuracionMins" class="form-label"></label>
+            <input asp-for="DuracionMins" class="form-control" />
+            <span asp-validation-for="DuracionMins" class="text-danger"></span>
+        </div>
+        @* Campo: Número máximo de participantes *@
+        <div class="mb-3">
+            <label asp-for="MaxParticipantes" class="form-label"></label>
+            <input asp-for="MaxParticipantes" class="form-control" />
+            <span asp-validation-for="MaxParticipantes" class="text-danger"></span>
+        </div>
+        @* Campo: Idioma de la actividad *@
+        <div class="mb-3">
+            <label asp-for="FkIdioma" class="form-label">Idioma</label>
+            <select asp-for="FkIdioma" class="form-control">
+                @foreach (Idioma idioma in Model.IdiomasDisponibles)
+                {
+                    <option value="@idioma.IdIdioma">@idioma.Idioma1</option>
+                }
+            </select>
+            <span asp-validation-for="FkIdioma" class="text-danger"></span>
+        </div>
+        @* Campo: Ubicación *@
+        <div class="mb-3">
+            <label asp-for="Ubicacion" class="form-label"></label>
+            <input asp-for="Ubicacion" class="form-control" />
+            <span asp-validation-for="Ubicacion" class="text-danger"></span>
+        </div>
+        @* Campo: Descripción de la actividad *@
+        <div class="mb-12">
+            <label asp-for="Descripcion" class="form-label">Descripción</label>
+            <textarea asp-for="Descripcion" class="form-control"></textarea>
+            <span asp-validation-for="Descripcion" class="text-danger"></span>
+        </div>
+        @* Campo: Imagen de la actividad y vista previa *@
+        <div class="mb-12">
+            <label asp-for="ImagenActividad" class="form-label"></label>
+            <input asp-for="ImagenActividad" type="file" class="form-control" accept="image/*" />
+            <img src="#" alt="Vista previa"
+                 id="previewImagen" style="max-width: 250px; margin-top: 10px; display:none;" />
+        </div>
+        @* Resumen de validaciones *@
+        <div asp-validation-summary="All" class="text-danger"></div>
+    </div>
+    <div style="padding-top:15px;">
+        @* Botón para crear la actividad *@
+        <button type="submit" class="btn btn-primary btn-block">Crear Actividad</button>
+        @* Botón para cancelar y volver al índice *@
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>
+
+@* Script para vista previa de la imagen seleccionada *@
+<script>
+    // Al seleccionar una imagen, mostrar la vista previa
+    document.getElementById("ImagenActividad").addEventListener("change", function (event) {
+        const file = event.target.files[0];
+        const preview = document.getElementById("previewImagen");
+        if (file) {
+            preview.src = URL.createObjectURL(file);
+            preview.style.display = "block";
+        } else {
+            preview.src = "#";
+            preview.style.display = "none";
+        }
+    });
+</script>

@@ -1,0 +1,228 @@
+﻿@* 
+    Ajustes.cshtml
+    Vista para la gestión de ajustes del usuario.
+    Incluye navegación lateral, pestañas de contenido y secciones para privacidad, perfil, pagos, intereses, API, términos y ayuda.
+*@
+
+@{
+    ViewData["Title"] = "Ajustes";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/ajustes.css" />
+}
+
+<div class="container settings-container">
+    <div class="row">
+        <div class="col-md-3 border-end">
+            @* Sidebar de navegación de ajustes *@
+            <div class="list-group" id="sidebarAjustes" role="tablist">
+                <a href="#Privacidad" class="list-group-item list-group-item-action active" data-bs-toggle="tab" role="tab">
+                    <i class="bi bi-shield-lock me-2"></i> Privacidad
+                </a>
+                <a href="#EditarPerfil" class="list-group-item list-group-item-action" data-bs-toggle="tab" role="tab">
+                    <i class="bi bi-person me-2"></i> Editar Perfil
+                </a>
+                <a href="#Pagos" class="list-group-item list-group-item-action" data-bs-toggle="tab" role="tab">
+                    <i class="bi bi-credit-card me-2"></i> Pagos
+                </a>
+                <a href="#Intereses" class="list-group-item list-group-item-action" data-bs-toggle="tab" role="tab">
+                    <i class="bi bi-heart me-2"></i> Intereses
+                </a>
+                <a href="#GuiaAPI" class="list-group-item list-group-item-action" data-bs-toggle="tab" role="tab">
+                    <i class="bi bi-code-slash me-2"></i> Guía de API
+                </a>
+                <a href="#TerminosCondiciones" class="list-group-item list-group-item-action" data-bs-toggle="tab" role="tab">
+                    <i class="bi bi-file-text me-2"></i> Términos & Condiciones
+                </a>
+                <a href="#Ayuda" class="list-group-item list-group-item-action" data-bs-toggle="tab" role="tab">
+                    <i class="bi bi-info-circle me-2"></i> Ayuda
+                </a>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <div class="tab-content">
+                @* Sección de privacidad *@
+                <div class="tab-pane fade show active" id="Privacidad" role="tabpanel">
+                    <h3>Privacidad</h3>
+                    <p class="text-muted">
+                        Controla quién puede ver tu perfil público.
+                        Para más detalles, visita el
+                        <a asp-controller="Help"
+                           asp-action="Help"
+                           asp-route-id="@Context.Session.GetInt32("IdUsuario")"
+                           class="text-decoration-none">
+                            Centro de ayuda
+                        </a>
+                    </p>
+                    <hr class="my-4" />
+                    <div class="mb-5">
+                        <h5 class="mb-3">Visibilidad del perfil</h5>
+                        <label class="form-label fw-semibold">
+                            ¿Quién puede ver mi perfil?
+                        </label>
+                        <select class="form-select w-50">
+                            <option selected>Todos</option>
+                            <option>Solo los grupos donde participo</option>
+                            <option>Personas a las que sigo</option>
+                        </select>
+                    </div>
+                </div>
+                @* Sección de edición de perfil *@
+                <div class="tab-pane fade" id="EditarPerfil" role="tabpanel">
+                    <h3>Editar Perfil</h3>
+                    <div class="mb-4">
+                        <p class="text-muted">
+                            Controla lo que otras personas pueden ver en tu perfil público. Modifica y cambia tus datos de perfil.
+                        </p>
+                        <a asp-controller="Usuario"
+                           asp-action="ModificarPerfil"
+                           asp-route-id="@Context.Session.GetInt32("IdUsuario")"
+                           class="btn btn-custom-purple mt-3">
+                            Editar perfil
+                        </a>
+                    </div>
+                </div>
+                @* Sección de pagos *@
+                <div class="tab-pane fade" id="Pagos" role="tabpanel">
+                    <h3>Pagos</h3>
+                    <p class="text-muted">Revisa tus métodos de pago y transacciones.</p>
+                    <hr />
+                    <p class="text-muted">No tienes pagos guardados</p>
+                </div>
+                @* Sección de intereses *@
+                <div class="tab-pane fade" id="Intereses" role="tabpanel">
+                    <h3>Intereses</h3>
+                    <p class="text-muted">Selecciona hasta 5 intereses</p>
+                    <div class="row g-3" id="interesesContainer">
+                        <div class="col-6 col-md-4 col-lg-3">
+                            <div class="interest-card" data-interest="Arte">
+                                <i class="bi bi-palette"></i>
+                                <span>Arte</span>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-4 col-lg-3">
+                            <div class="interest-card" data-interest="Baile">
+                                <i class="bi bi-music-note-beamed"></i>
+                                <span>Baile</span>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-4 col-lg-3">
+                            <div class="interest-card" data-interest="Cine">
+                                <i class="bi bi-film"></i>
+                                <span>Cine</span>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-4 col-lg-3">
+                            <div class="interest-card" data-interest="Cocina">
+                                <i class="bi bi-egg-fried"></i>
+                                <span>Cocina</span>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-4 col-lg-3">
+                            <div class="interest-card" data-interest="Fotografia">
+                                <i class="bi bi-camera"></i>
+                                <span>Fotografía</span>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-4 col-lg-3">
+                            <div class="interest-card" data-interest="Idioma">
+                                <i class="bi bi-translate"></i>
+                                <span>Idioma</span>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-4 col-lg-3">
+                            <div class="interest-card" data-interest="Literatura">
+                                <i class="bi bi-book"></i>
+                                <span>Literatura</span>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-4 col-lg-3">
+                            <div class="interest-card" data-interest="Pintura">
+                                <i class="bi bi-brush"></i>
+                                <span>Pintura</span>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-4 col-lg-3">
+                            <div class="interest-card" data-interest="Senderismo">
+                                <i class="bi bi-tree"></i>
+                                <span>Senderismo</span>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-4 col-lg-3">
+                            <div class="interest-card" data-interest="Teatro">
+                                <i class="bi bi-mask"></i>
+                                <span>Teatro</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-custom-purple mt-4" disabled id="btnGuardarIntereses">
+                        Guardar intereses
+                    </button>
+                </div>
+                @* Sección de guía de API *@
+                <div class="tab-pane fade" id="GuiaAPI" role="tabpanel">
+                    <h3>Guía de API - Intercambio Cultural</h3>
+                    <p class="text-muted">
+                        Nuestra API te permite acceder a los datos de Intercambio Cultural de manera programática,
+                        facilitando la integración con tus aplicaciones y herramientas.
+                    </p>
+                    <h4 class="mt-4">Beneficios de nuestra API</h4>
+                    <ul>
+                        <li>Acceso a información de grupos y eventos culturales en tiempo real.</li>
+                        <li>Filtrado de datos preciso: obtén solo la información que necesitas, reduciendo tráfico y procesamiento.</li>
+                        <li>Un único endpoint que permite múltiples consultas en una sola solicitud.</li>
+                        <li>Facilita la automatización de tareas como inscripciones a eventos, gestión de grupos y perfiles de usuarios.</li>
+                    </ul>
+                    <h4 class="mt-4">Soluciones para empresas y colaboradores</h4>
+                    <p>
+                        Con nuestra API, los organizadores y colaboradores pueden personalizar la gestión de sus grupos culturales:
+                    </p>
+                    <ul>
+                        <li>Visualizar estadísticas de participación en tiempo real mediante dashboards personalizados.</li>
+                        <li>Promocionar eventos y actividades en sitios externos para aumentar la participación.</li>
+                        <li>Gestionar eventos y grupos directamente desde tus sistemas internos.</li>
+                        <li>Acceder a datos de contacto de asistentes (respetando la privacidad) para comunicación directa.</li>
+                    </ul>
+                    <h4 class="mt-4">Términos de uso de la API</h4>
+                    <p>
+                        Al utilizar la API de Intercambio Cultural, aceptas nuestros Términos de Servicio y las normas específicas de uso de la API.
+                        Queda prohibido el uso de la API para actividades ilegales o que vulneren la privacidad de nuestros usuarios.
+                        Para más información, consulta la documentación completa de la API y nuestros Términos de Servicio.
+                    </p>
+                </div>
+                @* Sección de términos y condiciones *@
+                <div class="tab-pane fade" id="TerminosCondiciones" role="tabpanel">
+                    <h3>Términos y Condiciones</h3>
+                    <p class="text-muted">
+                        Aquí encontrarás un resumen de nuestros términos y condiciones. Lee atentamente antes de usar la plataforma.
+                    </p>
+                    <a asp-controller="Ajustes"
+                       asp-action="TerminosCondiciones"
+                       class="btn btn-custom-purple mt-3">
+                        Ver todos los términos
+                    </a>
+                </div>
+                @* Sección de ayuda *@
+                <div class="tab-pane fade" id="Ayuda" role="tabpanel">
+                    <h3>Ayuda</h3>
+                    <div class="mb-4">
+                        <p class="text-muted">
+                            Preguntas frecuentes y contacto con soporte.
+                        </p>
+                        <a asp-controller="Help"
+                           asp-action="Help"
+                           asp-route-id="@Context.Session.GetInt32("IdUsuario")"
+                           class="btn btn-custom-purple mt-3">
+                            Ir a Ayuda
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @* Script de Bootstrap para tabs y componentes *@
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+}

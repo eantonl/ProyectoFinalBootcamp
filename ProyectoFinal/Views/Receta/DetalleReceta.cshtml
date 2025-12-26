@@ -1,0 +1,66 @@
+﻿@* 
+    DetalleReceta.cshtml
+    Vista para mostrar el detalle de una receta.
+    Incluye información del autor, ingredientes, instrucciones y la imagen de la receta.
+*@
+
+@model ProyectoFinal.Models.ViewModels.RecetaViewModel.DetalleRecetaViewModel
+
+<div class="container py-5">
+    <div class="row g-4 align-items-start">
+        @* Columna izquierda: Información principal de la receta *@
+        <div class="col-md-7">
+            <h1 class="fw-bold mb-3">@Model.NomReceta</h1>
+            @* Autor de la receta *@
+            <div class="d-flex align-items-center mb-3">
+                <img src="@Model.AutorImagenUrl"
+                     onerror="this.onerror=null;this.src='/img/Avatars/avatar.png';"
+                     class="rounded-circle me-3 autor-img"
+                     alt="@Model.AutorNombre">
+                <div>
+                    <div class="fw-semibold">@Model.AutorNombre</div>
+                    <small class="text-muted">@Model.PaisOrigen</small>
+                </div>
+            </div>
+            @* Información meta: duración y fecha *@
+            <div class="mb-4 text-muted">
+                ⏱ @Model.DuracionMinutos min • 📅 @Model.FechaTexto
+            </div>
+            <hr />
+            <h5 class="fw-semibold">🧂 Ingredientes</h5>
+            <p class="text-secondary">@Model.ResumenIngredientes</p>
+            <h5 class="fw-semibold mt-4">📖 Instrucciones</h5>
+            <p class="text-secondary" style="white-space: pre-line">
+                @Model.Instrucciones
+            </p>
+            <a href="@Url.Action("Index", "Receta")"
+               class="btn btn-outline-secondary mt-4">
+                ← Volver a recetas
+            </a>
+        </div>
+        @* Columna derecha: Imagen de la receta *@
+        <div class="col-md-5">
+            <div class="imagen-receta-wrapper">
+                <img src="@Model.ImagenUrl"
+                     class="img-fluid rounded-4 shadow"
+                     alt="@Model.NomReceta">
+            </div>
+        </div>
+    </div>
+    <style>
+    /* Imagen de la receta */
+    .imagen-receta-wrapper img {
+        width: 100%;
+        height: 420px;
+        object-fit: cover;
+        border-radius: 10%;
+    }
+    /* Imagen del autor */
+    .autor-img {
+        width: 48px;
+        height: 48px;
+        object-fit: cover;
+        border: 2px solid #dee2e6;
+    }
+</style>
+</div>
